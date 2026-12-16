@@ -56,7 +56,7 @@ export function Appearance({look,change}:ReturnType<typeof useAppearance>){
  }
  return <Panel className="appearance">
    <Btn size="md" className="expand w-full !justify-between" aria-expanded={open} aria-controls="appearance-options" onClick={()=>toggle(!open)}>Тонкая настройка интерфейса<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2"/></svg></Btn>
-   <div className="fold" id="appearance-options" inert={!open}><div><div className="controls">
+   {open&&<div className="fold open" id="appearance-options"><div><div className="controls">
      <fieldset><legend>Акцентный цвет</legend>{ios
        ?<div className="flex flex-wrap gap-2">{Object.entries(colors).map(([color,name])=><Btn key={color} size="md" variant={look.accent===color?'primary':'plain'} aria-label={name} title={name} aria-pressed={look.accent===color} className="!px-0 w-11" onClick={()=>change({accent:color})}><i className="block size-5 rounded-full border border-white/60" style={{background:color}}/></Btn>)}</div>
        :<div className="swatches">{Object.entries(colors).map(([color,name])=><button key={color} title={name} aria-label={name} aria-pressed={look.accent===color} onClick={()=>change({accent:color})}><i style={{background:color}}/></button>)}</div>}
@@ -71,6 +71,6 @@ export function Appearance({look,change}:ReturnType<typeof useAppearance>){
      {ios?<Switch label="Уменьшить движение" description="Меньше анимаций в интерфейсе" checked={look.motion==='reduce'} onChange={v=>change({motion:v?'reduce':'full'})} color={look.accent}/>:choices('motion','Анимации',{full:'Включены',reduce:'Уменьшены'})}
      <p>Оформление сохраняется сразу на этом устройстве.</p>
      {ios?<Btn size="md" className="w-full" onClick={()=>change(original)}>Сбросить оформление по умолчанию</Btn>:<button onClick={()=>change(original)}>Сбросить оформление по умолчанию</button>}
-   </div></div></div>
+   </div></div></div>}
  </Panel>
 }

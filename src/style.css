@@ -24,17 +24,11 @@ body:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:auto 0 0;widt
 :root[data-wall=forest][data-scheme=dark]{--wall-bg:linear-gradient(160deg,#04201a 0%,#0a2a22 36%,#1c2a08 70%,#2a1e04 100%);--wa1:#00a37a;--wa2:#00a37a;--wb1:#0f9d8a;--wb2:#0f9d8a;--wc1:#65a30d;--wc2:#65a30d;--wd1:#f59e0b;--wd2:#f59e0b}
 .ios{position:relative;isolation:isolate;min-height:100dvh;overflow-x:hidden;background:var(--bg)}
 .ios-wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--wall-bg)}
-.ios-wall i{position:absolute;border-radius:50%;will-change:transform}
-.ios-wall i:nth-child(1){width:62vw;height:62vw;left:-18vw;top:-6vh;background:radial-gradient(circle at 40% 40%,var(--wa1),var(--wa2) 62%,transparent 72%);animation:wall1 26s ease-in-out infinite}
-.ios-wall i:nth-child(2){width:70vw;height:70vw;right:-26vw;top:18vh;background:radial-gradient(circle at 45% 45%,var(--wb1),var(--wb2) 60%,transparent 72%);animation:wall2 32s ease-in-out infinite}
-.ios-wall i:nth-child(3){width:64vw;height:64vw;left:-14vw;bottom:8vh;background:radial-gradient(circle at 50% 50%,var(--wc1),var(--wc2) 58%,transparent 72%);animation:wall3 29s ease-in-out infinite}
-.ios-wall i:nth-child(4){width:52vw;height:52vw;right:-10vw;bottom:-6vh;background:radial-gradient(circle at 50% 50%,var(--wd1),var(--wd2) 58%,transparent 72%);animation:wall4 35s ease-in-out infinite}
-@keyframes wall1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(7vw,5vh,0) scale(1.08)}}
-@keyframes wall2{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-8vw,-4vh,0) scale(1.06)}}
-@keyframes wall3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,-5vh,0) scale(1.1)}}
-@keyframes wall4{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-5vw,4vh,0) scale(1.05)}}
-[data-motion=reduce] .ios-wall i{animation:none}
-@media(prefers-reduced-motion:reduce){.ios-wall i{animation:none}}
+.ios-wall i{position:absolute;border-radius:50%}
+.ios-wall i:nth-child(1){width:62vw;height:62vw;left:-18vw;top:-6vh;background:radial-gradient(circle at 40% 40%,var(--wa1),var(--wa2) 62%,transparent 72%)}
+.ios-wall i:nth-child(2){width:70vw;height:70vw;right:-26vw;top:18vh;background:radial-gradient(circle at 45% 45%,var(--wb1),var(--wb2) 60%,transparent 72%)}
+.ios-wall i:nth-child(3){width:64vw;height:64vw;left:-14vw;bottom:8vh;background:radial-gradient(circle at 50% 50%,var(--wc1),var(--wc2) 58%,transparent 72%)}
+.ios-wall i:nth-child(4){width:52vw;height:52vw;right:-10vw;bottom:-6vh;background:radial-gradient(circle at 50% 50%,var(--wd1),var(--wd2) 58%,transparent 72%)}
 .ios .glass-panel{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;color:var(--ink)}
 .ios .glass-panel.appearance{gap:0;padding:8px 14px}
 .ios nav button[aria-pressed=true]{color:var(--on)}
@@ -80,3 +74,7 @@ section.topbar{background:none;padding:0}
 .plan-day ul{display:flex;flex-direction:column;gap:4px}
 .plan-day li{display:flex;justify-content:space-between;gap:8px;font-size:14px}
 .plan-day li b{white-space:nowrap}
+/* Hide the empty toast layer so it never shows as a blank glass pill. */
+section[class*="group/toaster"]:not(:has([data-slot="toast-list"] *)){display:none!important}
+/* Controls inside the collapsed appearance panel are rendered only when opened (fewer glass canvases on load). */
+.fold.open{grid-template-rows:1fr;opacity:1}
