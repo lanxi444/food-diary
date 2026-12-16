@@ -1,4 +1,4 @@
-import {createContext,useContext,type ButtonHTMLAttributes,type HTMLAttributes,type ReactNode} from 'react'
+import {createContext,useContext,useRef,type ButtonHTMLAttributes,type HTMLAttributes,type ReactNode} from 'react'
 import {GlassButton,type GlassButtonProps} from './components/liquid-glass/glass-button'
 import {GlassCard} from './components/liquid-glass/glass-card'
 
@@ -19,6 +19,12 @@ export function Btn({variant='plain',size,className='',children,...rest}:BtnProp
  const ios=useLook()==='ios'
  if(!ios)return <button className={`${variant==='primary'?'primary ':''}${className}`} {...rest}>{children}</button>
  const s=size??(variant==='primary'?'lg':'md')
- if(variant==='primary')return <GlassButton size={s} material="tinted" className={`bg-[var(--green)] text-[var(--on)] ${className}`} {...(rest as GlassButtonProps)}>{children}</GlassButton>
+ if(variant==='primary')return <GlassButton size={s} material="tinted" className={`bg-(--green) text-(--on) ${className}`} {...(rest as GlassButtonProps)}>{children}</GlassButton>
  return <GlassButton size={s} className={className} {...(rest as GlassButtonProps)}>{children}</GlassButton>
+}
+
+// Pick: a button that opens a hidden file input (camera/gallery/backup), glass in the iOS look.
+export function Pick({children,accept,capture,onFile,className='',size}:{children:ReactNode;accept?:string;capture?:boolean|'user'|'environment';onFile:(f:File)=>void;className?:string;size?:GlassButtonProps['size']}){
+ const ref=useRef<HTMLInputElement>(null)
+ return <><Btn size={size} className={className} onClick={()=>ref.current?.click()}>{children}</Btn><input ref={ref} type="file" accept={accept} capture={capture} hidden onChange={e=>{const f=e.target.files?.[0];if(f)onFile(f);e.target.value=''}}/></>
 }

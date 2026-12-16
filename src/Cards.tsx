@@ -1,4 +1,5 @@
 import type {Option} from './data'
+import {Btn} from './ui'
 
 export function Cards({options,select}:{options:Option[],select:(o:Option)=>void}){
  return <>{options.map((o,n)=><article className="option" key={n} style={{animationDelay:`${n*65}ms`}}>
@@ -6,7 +7,7 @@ export function Cards({options,select}:{options:Option[],select:(o:Option)=>void
    <p>{o.reason}</p>
    <div className="macros">Б {o.protein} г · Ж {o.fat} г · У {o.carbs} г · Клетч. {o.fiber} г</div>
    <ul>{o.items.map((i,j)=><li key={j}>{i.name} <span>— {i.grams} г</span></li>)}</ul>
-   <button className="primary" onClick={()=>select(o)}>Выбрать и добавить</button>
+   <Btn variant="primary" className="w-full" onClick={()=>select(o)}>Выбрать и добавить</Btn>
  </article>)}</>
 }
 
