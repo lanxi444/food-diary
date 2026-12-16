@@ -7,9 +7,9 @@ export const Theme=createContext<Look>('md')
 export const useLook=()=>useContext(Theme)
 
 // Panel: real liquid glass card in the iOS look, plain section in Material.
-export function Panel({className='',children,...rest}:HTMLAttributes<HTMLDivElement>){
+export function Panel({className='',children,live,...rest}:HTMLAttributes<HTMLDivElement>&{live?:boolean}){
  const ios=useLook()==='ios'
- if(ios)return <GlassCard className={`glass-panel ${className}`} {...rest}>{children}</GlassCard>
+ if(ios)return <GlassCard live={live} className={`glass-panel ${className}`} {...rest}>{children}</GlassCard>
  return <section className={className} {...(rest as HTMLAttributes<HTMLElement>)}>{children}</section>
 }
 

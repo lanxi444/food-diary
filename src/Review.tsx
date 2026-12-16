@@ -17,7 +17,7 @@ export function Review({d,set,save,refine,meal,remove}:{d:Dish,set:(x:Dish)=>voi
    }
    set({...d,items:d.items.filter((_,b)=>b!==n)})
  }
- return <><h2>Проверка блюда</h2><label>Название блюда<input value={d.dish_name} onChange={e=>set({...d,dish_name:e.target.value})}/></label><p>{d.confidence_note}</p>
+ return <><label>Название блюда<input value={d.dish_name} onChange={e=>set({...d,dish_name:e.target.value})}/></label><p>{d.confidence_note}</p>
  {d.items.map((i,n)=>{const change=(v:Item)=>set({...d,items:d.items.map((a,b)=>b===n?v:a)})
  return <article key={n} style={{animationDelay:`${Math.min(n,4)*45}ms`}}><div className="row"><input aria-label="Ингредиент" placeholder={d.dish_name||'Ингредиент'} value={i.name} onChange={e=>change({...i,name:e.target.value})}/><button disabled={removing} aria-label="Удалить ингредиент" onClick={e=>discard(e.currentTarget.closest('article')!,n)}>×</button></div>
  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{(['grams',...nutrients] as const).map(k=><label key={k}>{labels[k]}<input type="number" step="any" min="0" value={i[k]&&!(k==='grams'&&empty===n)?+i[k].toFixed(3):''} placeholder="0" onBlur={()=>clear(-1)} onChange={e=>{const x=Math.max(0,+e.target.value);if(k==='grams'&&!x)return clear(n);clear(-1);change(k==='grams'?resize(i,x):{...i,[k]:x})}}/></label>)}</div></article>})}

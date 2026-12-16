@@ -2,13 +2,20 @@ import {useState} from 'react'
 import {labels,nutrients,type Settings} from './data'
 import {Appearance,type useAppearance} from './Appearance'
 import {downloadBackup,loadDb,readBackup} from './storage'
-import {Panel,Btn} from './ui'
+import {Panel,Btn,useLook} from './ui'
+import {GlassInput} from './components/liquid-glass/glass-input'
+import {GlassSelect} from './components/liquid-glass/glass-select'
 export function Profile({s,set,first,done,appearance}:{s:Settings,set:(v:Settings)=>void,first:boolean,done:()=>void,appearance:ReturnType<typeof useAppearance>}){
  const [step,go]=useState(0)
+ const ios=useLook()==='ios'
  function field(k:keyof Settings,title:string,choices?:Record<string,string>){
- const numeric=typeof s[k]==='number'
- const update=(x:string)=>set({...s,[k]:numeric?Number(x):x})
- return <label key={k}>{title}{choices?<select value={s[k]} onChange={e=>update(e.target.value)}>{Object.entries(choices).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select>:<input type={numeric?'number':k==='key'?'password':'text'} autoComplete="off" step="any" min="0" value={numeric&&!s[k]?'':s[k]} onChange={e=>update(e.target.value)}/>}</label>
+  const numeric=typeof s[k]==='number'
+  const update=(x:string)=>set({...s,[k]:numeric?Number(x):x})
+  if(ios){
+   if(choices)return <GlassSelect key={k} label={title} className="w-full" options={Object.entries(choices).map(([value,label])=>({value,label}))} value={String(s[k])} onValueChange={v=>{if(v!==null)update(v)}}/>
+   return <div key={k} className="flex flex-col gap-2"><span className="text-sm font-medium">{title}</span><GlassInput key={k} size="lg" className="w-full" type={numeric?'number':'text'} autoComplete="off" clearLabel="Очистить" value={numeric&&!s[k]?'':String(s[k])} onValueChange={v=>update(v)}/></div>
+  }
+  return <label key={k}>{title}{choices?<select value={s[k]} onChange={e=>update(e.target.value)}>{Object.entries(choices).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select>:<input type={numeric?'number':k==='key'?'password':'text'} autoComplete="off" step="any" min="0" value={numeric&&!s[k]?'':s[k]} onChange={e=>update(e.target.value)}/>}</label>
  }
  function calculate(){const kcal=Math.round((10*s.weight+6.25*s.height-5*s.age+(s.sex==='f'?-161:5))*Number(s.activity));set({...s,kcal,protein:Math.round(kcal*.05),fat:Math.round(kcal/30),carbs:Math.round(kcal/8),fiber:Math.round(kcal*.014),water:Math.round(s.weight*.3)/10})}
  const pages=[first?<Panel key="look"><h2>Внешний вид</h2>{field('theme','Оформление',{auto:'Автоопределение (iOS / Android)',ios:'Liquid Glass (iOS)',md:'Material 3 (Android)'})}<p>Дневник хранится в этом браузере. Для ручного ввода интернет не нужен.</p></Panel>:<Appearance key="look" {...appearance}/>,

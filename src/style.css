@@ -14,15 +14,51 @@ body:has(dialog[open]){overflow:hidden}dialog{position:fixed;inset:auto 0 0;widt
 .ios{font-family:-apple-system,'SF Pro Display','SF Pro Text',system-ui,sans-serif;background:radial-gradient(ellipse at top left,var(--wash),transparent 65%),var(--bg)}.ios :is(section,dialog,header){background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid #ffffff73;box-shadow:inset 0 1px 1px #ffffff30;border-radius:28px}.ios header{padding:10px 14px}.ios dialog{bottom:10px;width:min(96%,600px);border-radius:32px}.ios .fab{border-radius:32px}.ios .sheet>.row{background:color-mix(in srgb,var(--card) 95%,transparent)}
 @media(max-width:375px){section{padding:12px}.summary>.row:first-child{flex-wrap:wrap}.sheet{padding-inline:12px}button:where(:not([data-glass-host])){padding-inline:10px}}
 /* iOS look: a colourful wallpaper for the liquid glass to bend, glass cards and glass controls. */
+:root{--wall-bg:linear-gradient(160deg,#cfeaff 0%,#e6d9ff 34%,#ffd9e6 68%,#ffeccb 100%);--wa1:#5ac8fa;--wa2:#0a84ff;--wb1:#bf5af2;--wb2:#5e5ce6;--wc1:#ff6b8b;--wc2:#ff375f;--wd1:#ffd60a;--wd2:#ff9f0a}
+:root[data-scheme=dark]{--wall-bg:linear-gradient(160deg,#071a33 0%,#1a1040 36%,#35102a 68%,#1d1506 100%);--wa1:#0a84ff;--wa2:#0a84ff;--wb1:#5e5ce6;--wb2:#5e5ce6;--wc1:#ff375f;--wc2:#ff375f;--wd1:#ff9f0a;--wd2:#ff9f0a}
+:root[data-wall=ocean]{--wall-bg:linear-gradient(160deg,#d6f5ff 0%,#cde9ff 35%,#d4fbf2 70%,#eaf7ff 100%);--wa1:#64d2ff;--wa2:#0a84ff;--wb1:#00c7be;--wb2:#0a84ff;--wc1:#5ac8fa;--wc2:#007aff;--wd1:#7de3c3;--wd2:#30d158}
+:root[data-wall=ocean][data-scheme=dark]{--wall-bg:linear-gradient(160deg,#03172b 0%,#062a40 38%,#06322e 70%,#041522 100%);--wa1:#0a84ff;--wa2:#0a84ff;--wb1:#00c7be;--wb2:#00c7be;--wc1:#5ac8fa;--wc2:#5ac8fa;--wd1:#30d158;--wd2:#30d158}
+:root[data-wall=sunset]{--wall-bg:linear-gradient(160deg,#ffe3c7 0%,#ffd0dc 36%,#f5c9ff 70%,#ffe9c2 100%);--wa1:#ff9f0a;--wa2:#ff6b3d;--wb1:#ff375f;--wb2:#bf5af2;--wc1:#ff6b8b;--wc2:#ff375f;--wd1:#ffd60a;--wd2:#ff9f0a}
+:root[data-wall=sunset][data-scheme=dark]{--wall-bg:linear-gradient(160deg,#2b0f05 0%,#3b0a22 38%,#2a0e3d 70%,#301703 100%);--wa1:#ff6b3d;--wa2:#ff6b3d;--wb1:#bf5af2;--wb2:#bf5af2;--wc1:#ff375f;--wc2:#ff375f;--wd1:#ff9f0a;--wd2:#ff9f0a}
+:root[data-wall=forest]{--wall-bg:linear-gradient(160deg,#dff7e4 0%,#c9f0e2 36%,#e8f6c9 70%,#fff4cf 100%);--wa1:#30d158;--wa2:#00a37a;--wb1:#34c7a8;--wb2:#0f9d8a;--wc1:#a3e635;--wc2:#65a30d;--wd1:#ffd60a;--wd2:#f59e0b}
+:root[data-wall=forest][data-scheme=dark]{--wall-bg:linear-gradient(160deg,#04201a 0%,#0a2a22 36%,#1c2a08 70%,#2a1e04 100%);--wa1:#00a37a;--wa2:#00a37a;--wb1:#0f9d8a;--wb2:#0f9d8a;--wc1:#65a30d;--wc2:#65a30d;--wd1:#f59e0b;--wd2:#f59e0b}
 .ios{position:relative;isolation:isolate;min-height:100dvh;overflow-x:hidden;background:var(--bg)}
-.ios-wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#cfeaff 0%,#e6d9ff 34%,#ffd9e6 68%,#ffeccb 100%)}
-:root[data-scheme=dark] .ios-wall{background:linear-gradient(160deg,#071a33 0%,#1a1040 36%,#35102a 68%,#1d1506 100%)}
-.ios-wall i{position:absolute;border-radius:50%}
-.ios-wall i:nth-child(1){width:62vw;height:62vw;left:-18vw;top:-6vh;background:radial-gradient(circle at 40% 40%,#5ac8fa,#0a84ff 62%,rgba(10,132,255,0) 72%)}
-.ios-wall i:nth-child(2){width:70vw;height:70vw;right:-26vw;top:18vh;background:radial-gradient(circle at 45% 45%,#bf5af2,#5e5ce6 60%,rgba(94,92,230,0) 72%)}
-.ios-wall i:nth-child(3){width:64vw;height:64vw;left:-14vw;bottom:8vh;background:radial-gradient(circle at 50% 50%,#ff6b8b,#ff375f 58%,rgba(255,55,95,0) 72%)}
-.ios-wall i:nth-child(4){width:52vw;height:52vw;right:-10vw;bottom:-6vh;background:radial-gradient(circle at 50% 50%,#ffd60a,#ff9f0a 58%,rgba(255,159,10,0) 72%)}
+.ios-wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--wall-bg)}
+.ios-wall i{position:absolute;border-radius:50%;will-change:transform}
+.ios-wall i:nth-child(1){width:62vw;height:62vw;left:-18vw;top:-6vh;background:radial-gradient(circle at 40% 40%,var(--wa1),var(--wa2) 62%,transparent 72%);animation:wall1 26s ease-in-out infinite}
+.ios-wall i:nth-child(2){width:70vw;height:70vw;right:-26vw;top:18vh;background:radial-gradient(circle at 45% 45%,var(--wb1),var(--wb2) 60%,transparent 72%);animation:wall2 32s ease-in-out infinite}
+.ios-wall i:nth-child(3){width:64vw;height:64vw;left:-14vw;bottom:8vh;background:radial-gradient(circle at 50% 50%,var(--wc1),var(--wc2) 58%,transparent 72%);animation:wall3 29s ease-in-out infinite}
+.ios-wall i:nth-child(4){width:52vw;height:52vw;right:-10vw;bottom:-6vh;background:radial-gradient(circle at 50% 50%,var(--wd1),var(--wd2) 58%,transparent 72%);animation:wall4 35s ease-in-out infinite}
+@keyframes wall1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(7vw,5vh,0) scale(1.08)}}
+@keyframes wall2{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-8vw,-4vh,0) scale(1.06)}}
+@keyframes wall3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,-5vh,0) scale(1.1)}}
+@keyframes wall4{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-5vw,4vh,0) scale(1.05)}}
+[data-motion=reduce] .ios-wall i{animation:none}
+@media(prefers-reduced-motion:reduce){.ios-wall i{animation:none}}
 .ios .glass-panel{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;color:var(--ink)}
 .ios .glass-panel.appearance{gap:0;padding:8px 14px}
 .ios nav button[aria-pressed=true]{color:var(--on)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+section.topbar{background:none;padding:0}
+.ios .glass-panel.topbar{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:26px}
+.ios .glass-panel.topbar h1{font-size:clamp(1.35rem,6vw,1.9rem)}
+.ios .date-row{justify-content:center}
+.ios .datebar{width:100%;justify-content:space-between}
+.ios .datebar button{flex:1 1 auto;justify-content:center}
+.ios .meter{height:8px;background:color-mix(in srgb,var(--card) 30%,transparent);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 2px rgba(0,0,0,.22)}
+.ios .summary>.meter{height:13px}
+.ios .meter div{background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 60%,white));box-shadow:0 0 8px color-mix(in srgb,var(--green) 55%,transparent)}
+.ios .water .meter div{background:linear-gradient(90deg,var(--blue),color-mix(in srgb,var(--blue) 60%,white));box-shadow:0 0 8px color-mix(in srgb,var(--blue) 55%,transparent)}
+.ios .meals-glass{margin-top:2px}
+.ios .meal-body{display:flex;flex-direction:column;gap:10px;min-width:min(230px,62vw)}
+.ios .meal-body .entry:first-child{border-top:0}
+.ios .sheet-pane{gap:10px}
+.ios .sheet-head{align-items:center}
+.ios .sheet-head h2{font-size:19px}
+.ios .sheet-body{display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 8px}
+.ios .sheet-body fieldset{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ios .glass-panel input:not([type=range]),.ios .glass-panel select,.ios .glass-panel textarea{background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+/* Buttons that belong to glass components themselves must keep their own Tailwind styles, not the legacy button look. */
+.ios .datebar button{all:revert-layer;flex:1 1 auto;justify-content:center}
+.ios [data-glass-accordion-heading] button,button[data-glass-drop],.ios .sheet-head button{all:revert-layer}
 @media(max-width:375px){.ios .glass-panel{padding:14px}}

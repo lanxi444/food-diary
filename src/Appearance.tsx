@@ -1,10 +1,13 @@
 import {useLayoutEffect,useState} from 'react'
 import './appearance.css'
 import {Panel} from './ui'
+import {Switch} from './components/liquid-glass/controls/Switch'
+import {RangeSlider} from './components/liquid-glass/controls/RangeSlider'
 
-export const original={theme:'auto',scheme:'auto',accent:'#195740',surface:55,radius:'20',size:'100',density:'normal',motion:'full'}
+export const original={theme:'auto',scheme:'auto',accent:'#195740',surface:55,radius:'20',size:'100',density:'normal',motion:'full',wall:'aurora'}
 type Look=typeof original
 const colors:Record<string,string>={'#195740':'Лесной','#63846a':'Шалфейный','#337198':'Океанский','#b15e45':'Терракотовый','#525964':'Графитовый','#8974ae':'Лавандовый','#bb801d':'Янтарный','#a45572':'Ягодный'}
+export const walls:Record<string,string>={aurora:'Аврора',ocean:'Океан',sunset:'Закат',forest:'Лес'}
 
 // Keep accent text legible even when the chosen swatch matches the background.
 function contrast(hex:string,dark:boolean){
@@ -27,6 +30,7 @@ export function useAppearance(storage:string,theme:string){
      root.dataset.scheme=dark?'dark':'light'
      root.dataset.motion=look.motion
      root.dataset.density=look.density
+     root.dataset.wall=look.wall||original.wall
      const vars={green:contrast(look.accent,dark),round:look.radius+'px',scale:String(+look.size/100),glass:(60+look.surface*.38)+'%',blur:(8+look.surface*.22)+'px',depth:(2+look.surface*.13)+'%'}
      for(const [k,v] of Object.entries(vars))root.style.setProperty('--'+k,v)
    }
@@ -52,11 +56,12 @@ export function Appearance({look,change}:ReturnType<typeof useAppearance>){
      <label className="row">Свой цвет<input type="color" value={look.accent} onChange={e=>change({accent:e.target.value})}/></label></fieldset>
      {choices('scheme','Цветовая схема',{auto:'Авто',light:'Светлая',dark:'Тёмная'})}
      {choices('theme','Стиль интерфейса',{auto:'Авто (iOS / Android)',ios:'Liquid Glass (iOS)',md:'Material 3 (Android)'})}
-     <label>Интенсивность поверхностей<input type="range" min="0" max="100" value={look.surface} onChange={e=>change({surface:+e.target.value})}/><span className="row"><span>Лёгкая прозрачность</span><span>Плотные карточки</span></span></label>
+     {choices('wall','Обои для Liquid Glass',walls)}
+     {look.theme==='ios'||look.theme==='auto'?<RangeSlider label="Интенсивность поверхностей" value={look.surface} onChange={v=>change({surface:v})} startIcon="moon" endIcon="sun"/>:<label>Интенсивность поверхностей<input type="range" min="0" max="100" value={look.surface} onChange={e=>change({surface:+e.target.value})}/><span className="row"><span>Лёгкая прозрачность</span><span>Плотные карточки</span></span></label>}
      {choices('radius','Скругление',{12:'Компактное · 12 px',20:'Стандартное · 20 px',28:'Мягкое · 28 px'})}
      {choices('size','Размер шрифта',{100:'Стандартный · 100%',112:'Крупный · 112%',125:'Очень крупный · 125%'})}
      {choices('density','Плотность интерфейса',{normal:'Обычная',compact:'Компактная'})}
-     {choices('motion','Анимации',{full:'Включены',reduce:'Уменьшены'})}
+     {look.theme==='md'?choices('motion','Анимации',{full:'Включены',reduce:'Уменьшены'}):<Switch label="Уменьшить движение" description="Меньше анимаций в интерфейсе" checked={look.motion==='reduce'} onChange={v=>change({motion:v?'reduce':'full'})} color={look.accent}/>}
      <p>Оформление сохраняется сразу на этом устройстве.</p>
      <button onClick={()=>change(original)}>Сбросить оформление по умолчанию</button>
    </div></div></div>
