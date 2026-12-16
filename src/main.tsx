@@ -138,4 +138,8 @@ function App(){
 }
 function firstSaved(){return initial.ready?'Настройки сохранены':'Настройки сохранены. Приятного аппетита!'}
 createRoot(document.getElementById('root')!).render(<App/>)
-if('serviceWorker' in navigator&&location.protocol!=='file:'&&import.meta.env.PROD)navigator.serviceWorker.register('./sw.js')
+if('serviceWorker' in navigator&&location.protocol!=='file:'&&import.meta.env.PROD){
+ let reloaded=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload()})
+ navigator.serviceWorker.register('./sw.js').then(reg=>{const check=()=>{void reg.update().catch(()=>{})};check();window.addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})}).catch(()=>{})
+}
