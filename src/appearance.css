@@ -4,15 +4,15 @@
 html[data-scheme] .md{background:color-mix(in srgb,var(--ink) var(--depth),var(--card))}
 html[data-scheme] .md .option{background:color-mix(in srgb,var(--green) var(--depth),var(--card))}
 html[data-scheme] .ios :is(section,header,dialog){background:color-mix(in srgb,var(--card) var(--glass),transparent);-webkit-backdrop-filter:blur(var(--blur)) saturate(180%);backdrop-filter:blur(var(--blur)) saturate(180%)}
-html[data-scheme] :is(section,article,button,.file,header,dialog):not(.entry){border-radius:var(--round)}
+html[data-scheme] :is(section,article,button:not([data-glass-host]),.file,header,dialog):not(.entry){border-radius:var(--round)}
 html[data-scheme] h1{font-size:clamp(1.45rem,7vw,2rem)}h2,.option h2{font-size:1.3rem}h3{font-size:clamp(2.35rem,11vw,3.4rem)}small{font-size:1.05rem}nav b,.fab{font-size:1.125rem}.macros{font-size:1rem}
-.row>*,button,fieldset{min-width:0;overflow-wrap:anywhere}header button,.expand svg{flex-shrink:0}
+.row>*,button:not([data-glass-host]),fieldset{min-width:0;overflow-wrap:anywhere}header button,.expand svg{flex-shrink:0}
 .summary>.row,.option>.row,section>.row:not(.expand){flex-wrap:wrap}.water .grow{flex-basis:7rem}.entry b{flex-shrink:0}
 nav button{padding-inline:0;overflow-wrap:normal}
 [data-density=compact] :is(main,section,article,.sheet,fieldset){gap:8px}
 [data-density=compact] :is(section,article){padding:12px}
 [data-density=compact] .summary .grid{gap:10px;margin-block:0}
-[data-density=compact] :is(button,.file){min-height:44px;padding-block:6px}
+[data-density=compact] :is(button:not([data-glass-host]),.file){min-height:44px;padding-block:6px}
 section.appearance,[data-density] section.appearance{gap:0;padding:8px 14px}
 .appearance .expand{background:transparent;text-align:left;padding-inline:2px;font-size:1.08rem}
 .expand svg{transition:transform 260ms var(--ease)}.expand[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -28,4 +28,4 @@ section.appearance,[data-density] section.appearance{gap:0;padding:8px 14px}
 @media(min-width:460px){.swatches{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:390px){.summary .grid{gap:10px}.sheet>.row button{flex-shrink:0}.sheet fieldset article .grid,details .grid{grid-template-columns:1fr}.option{padding:12px}.entry{flex-wrap:wrap}}
 [data-motion=reduce] *,[data-motion=reduce] *::before,[data-motion=reduce] *::after,[data-motion=reduce] dialog::backdrop{transition:none!important;animation:none!important}
-[data-motion=reduce] :is(button,.file,.option):active{transform:none!important}[data-motion=reduce] .skeleton::after{display:none}
+[data-motion=reduce] :is(button:not([data-glass-host]),.file,.option):active{transform:none!important}[data-motion=reduce] .skeleton::after{display:none}

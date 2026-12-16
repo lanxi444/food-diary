@@ -12,12 +12,13 @@
 - Подбор блюд «Что съесть сейчас?» с учётом остатка нормы, времени суток и предпочтений.
 - История блюд для быстрого повторного добавления.
 - Оформление: стили Liquid Glass (iOS) и Material 3 (Android), светлая/тёмная тема, акцентный цвет, размер шрифта, плотность, анимации.
+- Настоящий Liquid Glass в iOS-теме: карточки и кнопки рисуются WebGL2-движком с рефракцией и хроматической аберрацией библиотеки [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (MIT), поверх цветных обоев. Без WebGL2 автоматически остаётся обычный frosted-фолбэк.
 - Офлайн-режим за счёт service worker.
 - Резервная копия: экспорт и импорт настроек и дневника в JSON-файл.
 
 ## Быстрый старт
 
-Нужен Node.js 20 или новее.
+Нужен Node.js 20 или новее. Для iOS-темы используются `@ui-sdk/core` и `@ui-sdk/react` (зафиксированы точные версии, как требует библиотека).
 
 ```bash
 npm ci
@@ -79,6 +80,8 @@ src/Profile.tsx     онбординг и настройки
 src/Review.tsx      проверка и правка блюда
 src/Cards.tsx       карточки вариантов, прогресс-бары
 src/Appearance.tsx  темы и тонкая настройка интерфейса
+src/ui.tsx          Panel и Btn: GlassCard/GlassButton в iOS-теме, обычные элементы в Material
+src/components/liquid-glass/  компоненты bilalgursen/liquid-glass (скопированы как есть, MIT)
 cache.mjs           генерация service worker после сборки
 deploy.mjs          публикация через GitHub CLI
 ```

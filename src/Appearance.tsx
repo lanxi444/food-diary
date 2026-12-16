@@ -1,5 +1,6 @@
 import {useLayoutEffect,useState} from 'react'
 import './appearance.css'
+import {Panel} from './ui'
 
 export const original={theme:'auto',scheme:'auto',accent:'#195740',surface:55,radius:'20',size:'100',density:'normal',motion:'full'}
 type Look=typeof original
@@ -44,7 +45,7 @@ export function Appearance({look,change}:ReturnType<typeof useAppearance>){
  function choices(k:keyof Look,title:string,values:Record<string,string>){
    return <fieldset><legend>{title}</legend><div className="choices">{Object.entries(values).map(([value,label])=><button key={value} aria-pressed={look[k]===value} onClick={()=>change({[k]:value})}>{label}</button>)}</div></fieldset>
  }
- return <section className="appearance">
+ return <Panel className="appearance">
    <button className="row expand" aria-expanded={open} aria-controls="appearance-options" onClick={()=>toggle(!open)}>Тонкая настройка интерфейса<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2"/></svg></button>
    <div className="fold" id="appearance-options" inert={!open}><div><div className="controls">
      <fieldset><legend>Акцентный цвет</legend><div className="swatches">{Object.entries(colors).map(([color,name])=><button key={color} title={name} aria-label={name} aria-pressed={look.accent===color} onClick={()=>change({accent:color})}><i style={{background:color}}/></button>)}</div>
@@ -59,5 +60,5 @@ export function Appearance({look,change}:ReturnType<typeof useAppearance>){
      <p>Оформление сохраняется сразу на этом устройстве.</p>
      <button onClick={()=>change(original)}>Сбросить оформление по умолчанию</button>
    </div></div></div>
- </section>
+ </Panel>
 }
