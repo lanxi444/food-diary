@@ -1,4 +1,4 @@
-.md{--ease:cubic-bezier(.2,0,0,1);--duration:300ms;--zoom:.96}
+﻿.md{--ease:cubic-bezier(.2,0,0,1);--duration:300ms;--zoom:.96}
 .ios{--ease:cubic-bezier(.32,.72,0,1);--duration:380ms;--zoom:1}
 dialog[open]{animation:sheetIn var(--duration) var(--ease);transform-origin:bottom}
 dialog[open]::backdrop{animation:dim var(--duration) ease-out}
@@ -29,9 +29,9 @@ nav button{position:relative}nav button[aria-pressed=true]{color:var(--on)}
 .meter{background:var(--tone);height:7px;margin-top:6px;border-radius:10px;overflow:hidden;color:var(--green)}
 .meter div{height:100%;background:currentColor;transform-origin:left;transition:transform 500ms cubic-bezier(.22,1,.36,1)}
 .water .meter{color:var(--blue)}.summary>.meter{height:12px;margin:0}
-button:not([data-glass-host]):active,.file:active,.option:active{transform:scale(.97);transition:transform 120ms var(--ease)}
+button:where(:not([data-glass-host])):active,.file:active,.option:active{transform:scale(.97);transition:transform 120ms var(--ease)}
 .option:has(button:active){transform:none}
 .md :is(button,.file,.option){position:relative;overflow:hidden}
 .md :is(button,.file,.option)::after{content:'';position:absolute;pointer-events:none;inset:50% auto auto 50%;width:145%;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(1);transition:opacity .36s,transform .42s var(--ease)}
 .md :is(button,.file,.option:not(:has(button:active))):active::after{transform:translate(-50%,-50%) scale(.12);opacity:.12;transition:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}.option:active,button:not([data-glass-host]):active,.file:active{transform:none!important}.skeleton::after{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}.option:active,button:where(:not([data-glass-host])):active,.file:active{transform:none!important}.skeleton::after{display:none}}
