@@ -1,0 +1,37 @@
+.md{--ease:cubic-bezier(.2,0,0,1);--duration:300ms;--zoom:.96}
+.ios{--ease:cubic-bezier(.32,.72,0,1);--duration:380ms;--zoom:1}
+dialog[open]{animation:sheetIn var(--duration) var(--ease);transform-origin:bottom}
+dialog[open]::backdrop{animation:dim var(--duration) ease-out}
+.ios dialog::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog[open].closing{animation:sheetOut 230ms ease-in forwards;pointer-events:none}
+dialog.closing::backdrop{animation:dim 230ms reverse forwards}
+@keyframes sheetIn{from{transform:translateY(105%) scale(var(--zoom))}}
+@keyframes sheetOut{to{transform:translateY(105%) scale(var(--zoom))}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+@keyframes lift{from{opacity:0;transform:translateY(8px)}}
+.pop,.entry,fieldset>article{animation:lift var(--duration) var(--ease) backwards}
+.option{padding:16px;gap:12px;overflow-wrap:anywhere;transition:transform 180ms var(--ease)}
+.md .option{background:var(--bg);border:0;border-radius:20px}
+.ios .option{background:color-mix(in srgb,var(--card) 68%,transparent);border:1px solid #ffffff73;border-radius:24px;box-shadow:inset 0 1px 1px #ffffff40}
+.option .row{align-items:flex-start}.option h2{font-size:22px}
+.calories{padding:5px 10px;border-radius:30px;white-space:nowrap;background:var(--tone);color:var(--green)}
+.macros{font-weight:600;font-size:15px;color:var(--green)}
+.option ul{border-top:1px solid var(--tone);padding-top:10px;display:grid;gap:5px}
+.option li span{color:var(--muted);white-space:nowrap}
+.skeleton{overflow:hidden;position:relative;pointer-events:none}
+.skeleton i{display:block;background:var(--tone);height:16px;border-radius:10px}
+.skeleton i:first-child{width:70%;height:24px}.skeleton i:nth-child(3){width:85%}.skeleton i:last-child{height:44px;border-radius:30px}
+.skeleton::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,color-mix(in srgb,var(--card) 65%,transparent),transparent 75%);animation:shimmer 1.5s ease-in-out infinite}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+nav{position:relative}nav i{position:absolute;inset:0 auto 0 -2px;width:calc((100% + 4px)/7);transition:transform var(--duration) var(--ease)}
+nav i::before{content:'';display:block;height:100%;margin-inline:2px;border-radius:30px;background:var(--green)}
+nav button{position:relative}nav button[aria-pressed=true]{color:var(--on)}
+.meter{background:var(--tone);height:7px;margin-top:6px;border-radius:10px;overflow:hidden;color:var(--green)}
+.meter div{height:100%;background:currentColor;transform-origin:left;transition:transform 500ms cubic-bezier(.22,1,.36,1)}
+.water .meter{color:var(--blue)}.summary>.meter{height:12px;margin:0}
+button:active,.file:active,.option:active{transform:scale(.97);transition:transform 120ms var(--ease)}
+.option:has(button:active){transform:none}
+.md :is(button,.file,.option){position:relative;overflow:hidden}
+.md :is(button,.file,.option)::after{content:'';position:absolute;pointer-events:none;inset:50% auto auto 50%;width:145%;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(1);transition:opacity .36s,transform .42s var(--ease)}
+.md :is(button,.file,.option:not(:has(button:active))):active::after{transform:translate(-50%,-50%) scale(.12);opacity:.12;transition:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}.option:active,button:active,.file:active{transform:none!important}.skeleton::after{display:none}}

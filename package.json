@@ -1,0 +1,29 @@
+{
+  "name": "food-diary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Дневник питания — офлайн PWA с ИИ-подсчётом КБЖУ по фото и описанию",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build && node cache.mjs",
+    "check": "tsc --noEmit",
+    "deploy": "node deploy.mjs",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
