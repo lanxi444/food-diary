@@ -1,9 +1,9 @@
-import {defaults,type Day,type Dish,type Settings} from './data'
+import {defaults,type Day,type Dish,type Plan,type Settings,type Template} from './data'
 
 const legacyKey='diary:'+location.pathname.replace(/index.html$/,'')
 export const dbKey='food-diary:v1'
 export const aiKey=dbKey+':ai'
-export type Db={profile:Settings,days:Record<string,Day>,history:Dish[],ready:boolean}
+export type Db={profile:Settings,days:Record<string,Day>,history:Dish[],templates:Template[],plan:Plan|null,ready:boolean}
 const aiFields=['url','key','text','vision'] as const
 const read=(k:string)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 
@@ -18,7 +18,7 @@ export function saveAI(profile:Settings){
 }
 export function loadDb():Db{
  const raw=read(dbKey)||read(legacyKey)
- const db:Db=raw&&typeof raw==='object'?{profile:{...defaults,...raw.profile},days:raw.days||{},history:Array.isArray(raw.history)?raw.history:[],ready:!!raw.ready}:{profile:{...defaults},days:{},history:[],ready:false}
+ const db:Db=raw&&typeof raw==='object'?{profile:{...defaults,...raw.profile},days:raw.days||{},history:Array.isArray(raw.history)?raw.history:[],templates:Array.isArray(raw.templates)?raw.templates:[],plan:raw.plan&&Array.isArray(raw.plan.days)?raw.plan:null,ready:!!raw.ready}:{profile:{...defaults},days:{},history:[],templates:[],plan:null,ready:false}
  db.profile={...db.profile,...loadAI()}
  return db
 }
@@ -36,7 +36,7 @@ export async function readBackup(file:File):Promise<Db>{
  try{raw=JSON.parse(await file.text())}catch{throw Error('Не удалось прочитать файл: это не JSON')}
  const r=raw as Partial<Db>
  if(!r||typeof r!=='object'||!r.profile||typeof r.profile!=='object'||Array.isArray(r.profile)||!r.days||typeof r.days!=='object'||Array.isArray(r.days))throw Error('Файл не похож на резервную копию дневника')
- const db:Db={profile:{...defaults,...r.profile},days:r.days,history:Array.isArray(r.history)?r.history:[],ready:true}
+ const db:Db={profile:{...defaults,...r.profile},days:r.days,history:Array.isArray(r.history)?r.history:[],templates:Array.isArray(r.templates)?r.templates:[],plan:r.plan&&Array.isArray(r.plan.days)?r.plan:null,ready:true}
  saveDb(db)
  return db
 }
