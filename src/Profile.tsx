@@ -13,7 +13,7 @@ export function Profile({s,set,first,done,appearance}:{s:Settings,set:(v:Setting
   const update=(x:string)=>set({...s,[k]:numeric?Number(x):x})
   if(ios){
    if(choices)return <GlassSelect key={k} label={title} className="w-full" options={Object.entries(choices).map(([value,label])=>({value,label}))} value={String(s[k])} onValueChange={v=>{if(v!==null)update(v)}}/>
-   return <div key={k} className="flex flex-col gap-2"><span className="text-sm font-medium">{title}</span><GlassInput key={k} size="lg" className="w-full" type={numeric?'number':'text'} autoComplete="off" clearable={!numeric} clearLabel="Очистить" value={numeric&&!s[k]?'':String(s[k])} onValueChange={v=>update(v)}/></div>
+   return <div key={k} className="flex flex-col gap-2"><span className="text-sm font-medium">{title}</span><GlassInput key={k} size="lg" className="w-full" type={numeric?'number':'text'} autoComplete="off" clearable={false} value={numeric&&!s[k]?'':String(s[k])} onValueChange={v=>update(v)}/></div>
   }
   return <label key={k}>{title}{choices?<select value={s[k]} onChange={e=>update(e.target.value)}>{Object.entries(choices).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select>:<input type={numeric?'number':k==='key'?'password':'text'} autoComplete="off" step="any" min="0" value={numeric&&!s[k]?'':s[k]} onChange={e=>update(e.target.value)}/>}</label>
  }

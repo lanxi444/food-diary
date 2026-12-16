@@ -32,7 +32,7 @@ export function useAppearance(storage:string,theme:string){
      root.dataset.motion=look.motion
      root.dataset.density=look.density
      root.dataset.wall=look.wall||original.wall
-     const vars={green:contrast(look.accent,dark),round:look.radius+'px',scale:String(+look.size/100),glass:(60+look.surface*.38)+'%',blur:(8+look.surface*.22)+'px',depth:(2+look.surface*.13)+'%'}
+     const vars={green:contrast(look.accent,dark),lens:dark?`color-mix(in srgb,${look.accent} 35%,#6ef09a)`:look.accent,round:look.radius+'px',scale:String(+look.size/100),glass:(60+look.surface*.38)+'%',blur:(8+look.surface*.22)+'px',depth:(2+look.surface*.13)+'%'}
      for(const [k,v] of Object.entries(vars))root.style.setProperty('--'+k,v)
    }
    paint();media.addEventListener('change',paint)
